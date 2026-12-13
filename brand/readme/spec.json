@@ -1,0 +1,100 @@
+{
+  "$schema": "https://raw.githubusercontent.com/grassclaw/markframe/main/spec.schema.json",
+  "extends": "../theme.json",
+  "attribution": false,
+  "divider": true,
+  "hero": {
+    "wordmark": "idna",
+    "eyebrow": "NETSTAR LABS  ·  PINNED UTS-46 IDNA",
+    "headline": [
+      "Pinned Unicode hosts,",
+      "zero external deps."
+    ],
+    "headline_second_accent": "cyan",
+    "subtitle": "Shared UTS-46 A-label canonicalization over a vendored, Unicode-17.0.0-pinned copy of x/net/idna across ingest and query.",
+    "chips": [
+      { "label": "Go 1.24+", "accent": "cyan" },
+      { "label": "Unicode 17.0.0", "accent": "teal" },
+      { "label": "0 External Deps", "accent": "blue" },
+      { "label": "Apache-2.0", "accent": "violet" }
+    ],
+    "schematic": {
+      "title": "UTS-46 PIN",
+      "left": { "title": "U-LABEL", "sub": "Unicode" },
+      "center": { "title": "VENDORED", "sub1": "UTS-46 strict", "sub2": "Unicode 17.0" },
+      "right": { "title": "A-LABEL", "sub": "punycode" },
+      "status": "Unicode() == \"17.0.0\" · non-trans",
+      "status_accent": "teal"
+    }
+  },
+  "nav": [
+    { "label": "Documentation", "url": "#documentation", "accent": "cyan" },
+    { "label": "Why This Exists", "url": "#why-this-exists", "accent": "blue" },
+    { "label": "Drift Model", "url": "#the-drift-model", "accent": "amber" },
+    { "label": "Layout", "url": "#layout", "accent": "teal" }
+  ],
+  "cards": [
+    {
+      "eyebrow": "ONE PIN  ·  INGEST = QUERY",
+      "title": "Eliminate A-Label Skew",
+      "accent": "cyan",
+      "url": "#why-this-exists",
+      "lines": "Vendors x/net/idna and x/text in-tree so sanitize and normie agree on every A-label independent of the Go toolchain.",
+      "footer": "INTERNAL/X  ·  UNICODE 17.0.0"
+    },
+    {
+      "eyebrow": "POLICY LAYER  ·  STD3",
+      "title": "Strict, Loose & Seam APIs",
+      "accent": "teal",
+      "url": "#the-drift-model",
+      "lines": "Non-transitional ToASCII (strict/loose STD3), ToASCIIErr for normie.Options.IDNA, ToUnicode, and stamped Unicode().",
+      "footer": "IDNA.GO  ·  ZERO EXTERNAL DEPS"
+    }
+  ],
+  "blocks": {
+    "sec-docs": {
+      "type": "section",
+      "variant": "monograph",
+      "level": 2,
+      "anchor": "documentation",
+      "index": "01",
+      "eyebrow": "GUIDES & VENDOR PROCEDURE",
+      "title": "Documentation",
+      "meta": "DOCS/ + INTERNAL/X/",
+      "accent": "cyan"
+    },
+    "sec-why": {
+      "type": "section",
+      "variant": "monograph",
+      "level": 2,
+      "anchor": "why-this-exists",
+      "index": "02",
+      "eyebrow": "SHARED CANONICALIZATION",
+      "title": "Why This Exists",
+      "meta": "SANITIZE + NORMIE",
+      "accent": "blue"
+    },
+    "sec-drift": {
+      "type": "section",
+      "variant": "monograph",
+      "level": 2,
+      "anchor": "the-drift-model",
+      "index": "03",
+      "eyebrow": "CONSISTENCY VS COVERAGE",
+      "title": "The Drift Model",
+      "meta": "STAMP IDNA.UNICODE()",
+      "accent": "amber"
+    },
+    "sec-layout": {
+      "type": "section",
+      "variant": "monograph",
+      "level": 2,
+      "anchor": "layout",
+      "index": "04",
+      "eyebrow": "PACKAGE MAP",
+      "title": "Layout",
+      "meta": "IDNA.GO + INTERNAL/X/",
+      "accent": "teal"
+    }
+  }
+}
